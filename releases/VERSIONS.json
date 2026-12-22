@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-15T15:32:48.821Z",
+  "generatedAt": "2026-12-22T12:49:54.523Z",
   "note": "https://promptveil-site.vercel.app/downloads/ hosts the same artifacts",
   "products": {
     "promptveil-browser-guard": {
       "version": "1.0.0",
       "file": "promptveil-browser-guard-1.0.0.zip",
-      "size": 117970,
-      "sha256": "10d8e75891b2b32e1fa50c8f9ec788a092179eb80ccea151049752ac777c9713",
+      "size": 131410,
+      "sha256": "c86f381b46427f05eba73f713c02e2cdbbf9ed70fa59ab93e3e1999174915767",
       "entries": 20
     },
     "promptveil-agent-guard": {
