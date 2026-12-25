@@ -259,7 +259,6 @@ PromptVeil is intended as an additional layer of protection, not a replacement f
 ## 🔗 Links
 
 - **Hackathon Repository:** [PromptVeil — SLAY HACKS 2026](https://github.com/Techproking06/PromptVeil-SlayHacks-2026)
-- **Original Project:** [PromptVeil](https://github.com/Techproking06/PromptVeil)
 - **Developer:** [GitHub Profile](https://github.com/Techproking06)
 - **LinkedIn:** [Aditya Singh Tomar](https://www.linkedin.com/in/aditya-singh-tomar06)
 
