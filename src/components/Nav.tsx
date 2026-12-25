@@ -11,6 +11,7 @@ const LINKS = [
 ] as const
 
 const SECTION_IDS = [
+  'playground',
   'risk',
   'transform',
   'architecture',
@@ -119,6 +120,15 @@ export function Nav() {
           ))}
         </nav>
 
+        <a
+          className={`nav__try ${active === 'playground' ? 'is-active' : ''}`}
+          href="#playground"
+          aria-current={active === 'playground' ? 'true' : undefined}
+        >
+          <span className="nav__try-dot" aria-hidden="true" />
+          Try PromptVeil
+        </a>
+
         <div className="nav__meta">
           <span className="nav__status mono">
             <span className="dot" />
@@ -185,7 +195,7 @@ export function Nav() {
       >
         <div className="nav-panel__inner shell">
           <div className="nav-panel__top">
-            <span className="mono">Index / 09 sections</span>
+            <span className="mono">Index / 09 sections · live playground</span>
             <button ref={closeRef} type="button" className="nav-panel__close mono" onClick={close}>
               Close
               <span aria-hidden="true">×</span>
@@ -193,6 +203,13 @@ export function Nav() {
           </div>
 
           <nav className="nav-panel__links" aria-label="Section index">
+            <a className="nav-panel__try" href="#playground" onClick={close}>
+              <span className="mono">Live</span>
+              <span className="nav-panel__label">Try PromptVeil</span>
+              <span className="nav-panel__arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
             {[
               ['risk', '01', 'Everyday risk'],
               ['transform', '02', 'The transformation'],

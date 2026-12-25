@@ -35,7 +35,13 @@
       // caller can produce a redacted replacement (file/prompt surfaces).
       sensitiveAction: 'block',
       // Ignore matches below this severity. `low` keeps everything.
-      minSeverity: 'low'
+      minSeverity: 'low',
+      // Instruction-threat policy (hackathon extension). 'off' disables
+      // blocking on instruction threats; callers that never pass `threats`
+      // are unaffected either way.
+      threatAction: 'block',
+      // Only threats at or above this severity can block.
+      threatMinSeverity: 'high'
     },
     vault: {
       enabled: false,
@@ -102,7 +108,11 @@
     const input = isPlainObject(value) ? value : {};
     return {
       sensitiveAction: input.sensitiveAction === 'redact' ? 'redact' : 'block',
-      minSeverity: SEVERITIES.includes(input.minSeverity) ? input.minSeverity : 'low'
+      minSeverity: SEVERITIES.includes(input.minSeverity) ? input.minSeverity : 'low',
+      threatAction: input.threatAction === 'off' ? 'off' : 'block',
+      threatMinSeverity: SEVERITIES.includes(input.threatMinSeverity)
+        ? input.threatMinSeverity
+        : 'high'
     };
   }
 

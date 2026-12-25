@@ -171,7 +171,7 @@ export function InstallSection() {
     <section
       id="install"
       className="section install"
-      data-veil-section="4"
+      data-veil-section="5"
       aria-labelledby="install-title"
     >
       <div className="shell">

@@ -5,6 +5,7 @@ import './styles/tokens.css'
 import './styles/base.css'
 import './styles/site.css'
 import './styles/install.css'
+import './styles/playground.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -71,7 +71,23 @@ const PRESETS: Preset[] = [
     corePos: [1.92, 0.12, -0.5],
     branch: 0.05,
   }),
-  // 1 — risk: the sheet pulls back and tightens beside the pasted key.
+  // 1 — playground: the sheet steps right and dims so the live cards lead.
+  preset({
+    cam: [0.2, 0.08, 6.45],
+    look: [0.42, -0.02, -0.2],
+    pos: [2.16, 0.12, -1.18],
+    rot: [0.04, -0.4, 0.06],
+    width: 2.8,
+    height: 5.7,
+    fold: 0.58,
+    freq: 1.1,
+    twist: 0.52,
+    opacity: 0.6,
+    core: 0.5,
+    corePos: [2.38, 0.28, -1.28],
+    branch: 0.08,
+  }),
+  // 2 — risk: the sheet pulls back and tightens beside the pasted key.
   preset({
     cam: [0.18, 0.14, 6.1],
     look: [0.5, -0.04, -0.1],
@@ -87,7 +103,7 @@ const PRESETS: Preset[] = [
     corePos: [1.55, 0.34, -0.8],
     branch: 0.06,
   }),
-  // 2 — transform: gathered into a taut band, inspected.
+  // 3 — transform: gathered into a taut band, inspected.
   preset({
     cam: [0, 0.03, 5.2],
     look: [0.34, 0, 0],
@@ -104,7 +120,7 @@ const PRESETS: Preset[] = [
     corePos: [1.62, 0.1, -0.45],
     branch: 0.08,
   }),
-  // 3 — architecture: the sheet separates around the shared core.
+  // 4 — architecture: the sheet separates around the shared core.
   // The membrane recedes and dims behind the shared-core and guard cards so
   // the explanation stays readable; the core sphere sits further back.
   preset({
@@ -123,7 +139,7 @@ const PRESETS: Preset[] = [
     corePos: [0, 0.1, -0.5],
     branch: 0.82,
   }),
-  // 4 — decisions: the sheet returns to the right edge, waiting for a verdict.
+  // 5 — decisions: the sheet returns to the right edge, waiting for a verdict.
   preset({
     cam: [0.32, 0.1, 5.9],
     look: [-0.16, 0, -0.1],
@@ -139,7 +155,7 @@ const PRESETS: Preset[] = [
     corePos: [-1.5, 0.38, -0.95],
     branch: 0.1,
   }),
-  // 5 — practice: one sheet behind the seam between the two paths.
+  // 6 — practice: one sheet behind the seam between the two paths.
   preset({
     cam: [-0.15, -0.08, 6.2],
     look: [0.12, 0, -0.15],
@@ -156,7 +172,7 @@ const PRESETS: Preset[] = [
     corePos: [0, -0.1, -0.1],
     branch: 0.2,
   }),
-  // 6 — evidence: reticent, high and to the side of the numbers.
+  // 7 — evidence: reticent, high and to the side of the numbers.
   preset({
     cam: [0.08, 0.16, 6.3],
     look: [0.4, 0.02, -0.1],
@@ -172,7 +188,7 @@ const PRESETS: Preset[] = [
     corePos: [2.1, 0.3, -1.1],
     branch: 0.06,
   }),
-  // 7 — boundaries: the edge of the sheet, not its centre.
+  // 8 — boundaries: the edge of the sheet, not its centre.
   preset({
     cam: [-0.2, 0.32, 6.2],
     look: [0.28, 0, -0.2],
@@ -188,7 +204,7 @@ const PRESETS: Preset[] = [
     corePos: [1.7, 0.1, -0.9],
     branch: 0.08,
   }),
-  // 8 — signature: the sheet lies down and settles behind ADITYA.
+  // 9 — signature: the sheet lies down and settles behind ADITYA.
   preset({
     cam: [0, 0.02, 5.3],
     look: [0, 0.04, 0],
@@ -928,7 +944,7 @@ export function createVeilScene(
 
     const progress = transformProgress()
     const transformEase = smoothstep(0.12, 0.92, progress)
-    const inTransform = clamp(1 - Math.abs(smoothIndex - 2), 0, 1)
+    const inTransform = clamp(1 - Math.abs(smoothIndex - 3), 0, 1)
 
     const gather = clamp(state.gather + transformEase * 0.4 * inTransform, 0, 0.95)
     const widthScale = 1 - transformEase * 0.26 * inTransform
@@ -936,8 +952,8 @@ export function createVeilScene(
       smoothstep(0.08, 0.28, progress) * (1 - smoothstep(0.72, 0.94, progress)) * inTransform
 
     // Section proximity gives decision states and risk response a home.
-    const decisionPresence = clamp(1 - Math.abs(smoothIndex - 4) / 0.9, 0, 1)
-    const riskPresence = clamp(1 - Math.abs(smoothIndex - 1) / 1.15, 0, 1)
+    const decisionPresence = clamp(1 - Math.abs(smoothIndex - 5) / 0.9, 0, 1)
+    const riskPresence = clamp(1 - Math.abs(smoothIndex - 2) / 1.15, 0, 1)
     const decision = decisionsElement?.dataset.veilDecision
     const allowTarget = decision === 'allow' ? 1 : 0
     const sealTarget = decision === 'redact' ? 1 : 0

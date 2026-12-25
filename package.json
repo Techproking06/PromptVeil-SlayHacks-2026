@@ -9,7 +9,9 @@
     "lint": "oxlint src",
     "preview": "vite preview",
     "qa": "node qa/functional-check.mjs",
-    "qa:install": "node qa/install-check.mjs"
+    "qa:install": "node qa/install-check.mjs",
+    "test": "node --test tests/deterministic.test.mjs tests/ai-analysis.test.mjs",
+    "qa:playground": "node qa/playground-check.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",

@@ -38,7 +38,7 @@ export function ArchitectureSection() {
     <section
       id="architecture"
       className="section architecture"
-      data-veil-section="3"
+      data-veil-section="4"
       aria-labelledby="architecture-title"
     >
       <div className="shell">

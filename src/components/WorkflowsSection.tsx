@@ -58,7 +58,7 @@ export function WorkflowsSection() {
     <section
       id="workflows"
       className="section workflows"
-      data-veil-section="6"
+      data-veil-section="7"
       aria-labelledby="workflows-title"
     >
       <div className="shell">

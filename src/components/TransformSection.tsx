@@ -99,7 +99,26 @@ export function TransformSection() {
 
     apply(trigger.progress)
 
+    // Dynamic sections above (the playground's verdict and AI cards change
+    // height as scans finish) move this trigger's start/end. Re-measure when
+    // the page flow changes so scroll progress stays aligned with the section.
+    let frame = 0
+    const refresh = () => {
+      if (frame) return
+      frame = window.requestAnimationFrame(() => {
+        frame = 0
+        ScrollTrigger.refresh()
+      })
+    }
+    const main = document.getElementById('main')
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(refresh)
+    if (main) observer?.observe(main)
+    window.addEventListener('load', refresh)
+
     return () => {
+      observer?.disconnect()
+      window.removeEventListener('load', refresh)
+      if (frame) window.cancelAnimationFrame(frame)
       trigger.kill()
     }
   }, [])
@@ -122,7 +141,7 @@ export function TransformSection() {
       id="transform"
       ref={sectionRef}
       className="transform"
-      data-veil-section="2"
+      data-veil-section="3"
       aria-labelledby="transform-title"
       data-active-step={step}
     >

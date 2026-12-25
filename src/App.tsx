@@ -1,5 +1,6 @@
 import { Nav } from './components/Nav'
 import { Hero } from './components/Hero'
+import { PlaygroundSection } from './components/PlaygroundSection'
 import { RiskSection } from './components/RiskSection'
 import { TransformSection } from './components/TransformSection'
 import { ArchitectureSection } from './components/ArchitectureSection'
@@ -29,6 +30,7 @@ export default function App() {
 
       <main id="main">
         <Hero />
+        <PlaygroundSection />
         <RiskSection />
         <TransformSection />
         <ArchitectureSection />

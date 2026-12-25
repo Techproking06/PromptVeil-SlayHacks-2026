@@ -23,7 +23,7 @@ const MOMENTS = [
 
 export function RiskSection() {
   return (
-    <section id="risk" className="section risk" data-veil-section="1" aria-labelledby="risk-title">
+    <section id="risk" className="section risk" data-veil-section="2" aria-labelledby="risk-title">
       <div className="shell">
         <header className="section__head risk__head">
           <p className="eyebrow" data-reveal>

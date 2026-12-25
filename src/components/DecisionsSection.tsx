@@ -93,7 +93,7 @@ export function DecisionsSection() {
     <section
       id="decisions"
       className="section decisions"
-      data-veil-section="5"
+      data-veil-section="6"
       data-veil-decision={open ?? 'idle'}
       aria-labelledby="decisions-title"
     >
