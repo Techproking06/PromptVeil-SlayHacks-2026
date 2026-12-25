@@ -1,130 +1,273 @@
 # 🛡️ PromptVeil
 
-### Let AI Read Your Code, Not Your Credentials.
+<p align="center">
+  <img src="public/pv-logo.png" alt="PromptVeil Logo" width="130" />
+</p>
 
-**SLAY HACKS 2026 · Hackathon Submission**
+<h3 align="center">Let AI Read Your Code, Not Your Credentials.</h3>
 
-A local-first security layer designed to help prevent accidental exposure of sensitive developer credentials in supported AI-assisted workflows.
+<p align="center">
+  A security layer for safer AI-assisted development.
+  <br />
+  Detect sensitive information. Handle risky content. Stay in control.
+</p>
+
+<p align="center">
+  <strong>SLAY HACKS 2026 · Hackathon Submission</strong>
+</p>
 
 ---
 
-## About This Edition
+## ⚡ Why PromptVeil?
 
-This repository contains the dedicated **SLAY HACKS 2026 submission edition** of PromptVeil.
+AI coding tools make development faster. But sharing code, prompts, files and terminal context can also expose things that should remain private.
 
-It builds upon the existing PromptVeil v6 project with new capabilities developed for this hackathon, including an interactive security playground, deterministic instruction-threat detection and an optional server-side AI advisory.
+An API key. A database password. An access token.
 
-The original PromptVeil project remains separate. This repository is maintained independently for the hackathon submission.
+One accidental paste can expose a sensitive credential.
 
-## The Problem
+**PromptVeil adds a security layer between your development workflow and supported AI tools.**
 
-Developers increasingly share source code, prompts, files and terminal context with AI tools. These inputs can unintentionally contain API keys, access tokens and other sensitive credentials.
+It checks content, applies security rules and decides what should happen before a supported operation continues.
 
-Once exposed, these credentials can put projects, accounts and infrastructure at risk.
+---
 
-**PromptVeil helps identify and handle sensitive content before it reaches supported AI workflow destinations.**
+## 🔍 How PromptVeil Works
 
-## How It Works
+Three possible decisions. One shared security approach.
 
-PromptVeil uses a shared security core to inspect content and apply deterministic policy decisions.
+| Decision | What happens |
+|:---:|---|
+| 🟢 **ALLOW** | Safe content continues unchanged. |
+| 🟣 **REDACT** | Sensitive values are replaced with safe placeholders. |
+| 🔴 **BLOCK** | The operation is stopped when policy requires it. |
 
-| Decision | Action |
+### The security flow
+
+```mermaid
+flowchart TD
+    A["Developer input"] --> B["PromptVeil inspection"]
+    B --> C["Detection + security policy"]
+    C --> D{"Decision"}
+    D -->|"Safe"| E["🟢 ALLOW"]
+    D -->|"Sensitive"| F["🟣 REDACT"]
+    D -->|"Blocked by policy"| G["🔴 BLOCK"]
+    F --> H["Sanitized content"]
+    E --> I["Continue supported workflow"]
+    H --> I
+    G --> J["Stop operation"]
+    
+    style E fill:#145c46,color:#fff,stroke:#58d6b1
+    style F fill:#493477,color:#fff,stroke:#a78bfa
+    style G fill:#6b2938,color:#fff,stroke:#ff718d
+```
+
+---
+
+## ✨ What Can It Do?
+
+### 1. Protect sensitive information
+
+- Detect API keys, tokens and other common credentials.
+- Replace detected secrets with safe placeholders.
+- Apply security policies to supported operations.
+- Use fail-closed handling where configured.
+- Keep audit events focused on security decisions rather than exposing secret values.
+
+### 2. Browser Guard
+
+A browser extension designed to inspect supported browser-based AI workflows and help prevent accidental secret exposure.
+
+### 3. Agent Guard
+
+An OpenCode integration that applies security checks to supported agent workflows, including relevant prompts and tool interactions.
+
+### 4. Interactive Security Playground
+
+A place to understand how PromptVeil makes security decisions.
+
+Try different examples and see whether the content is allowed, redacted or blocked.
+
+### 5. Instruction-Threat Detection
+
+The SLAY HACKS edition introduces deterministic checks for selected suspicious instruction patterns.
+
+It helps demonstrate how potentially unsafe instructions can be identified without depending entirely on an AI model.
+
+### 6. Optional AI Advisory
+
+An additional analysis layer using supported AI providers.
+
+The AI advisory can explain or assess suspicious content, but it does **not** replace or override the deterministic security decision.
+
+---
+
+## 🧩 The Architecture
+
+PromptVeil is built around a shared security core.
+
+```mermaid
+flowchart TB
+    subgraph Integrations["Supported Integrations"]
+        A["Browser Guard"]
+        B["Agent Guard"]
+        C["Security Playground"]
+    end
+
+    subgraph Core["Shared Security Core"]
+        D["Secret Detection"]
+        E["Instruction-Threat Rules"]
+        F["Policy Engine"]
+        G["ALLOW / REDACT / BLOCK"]
+    end
+
+    subgraph Advisory["Optional Advisory Layer"]
+        H["Server-side Re-check"]
+        I["AI Provider"]
+        J["Explanation / Advisory"]
+    end
+
+    A --> D
+    B --> D
+    C --> D
+    C --> E
+    D --> F
+    E --> F
+    F --> G
+    C -. "Optional analysis" .-> H
+    H --> I
+    I --> J
+    J -. "Cannot override verdict" .-> G
+
+    style Core fill:#171827,stroke:#8065e8,color:#fff
+    style Advisory fill:#10252b,stroke:#68dceb,color:#fff
+```
+
+**The important distinction:** deterministic security rules make the actual decision. AI is an optional advisory layer, not the security authority.
+
+---
+
+## 🚀 What's New in the SLAY HACKS Edition?
+
+PromptVeil already had a security foundation before this hackathon. This submission extends that work rather than presenting the entire project as newly built.
+
+| Existing PromptVeil foundation | Added for SLAY HACKS 2026 |
 |---|---|
-| 🟢 **ALLOW** | Content passes unchanged. |
-| 🟣 **REDACT** | Detected secrets are replaced with safe placeholders. |
-| 🔴 **BLOCK** | A supported operation is denied. |
+| Browser Guard | Interactive Security Playground |
+| OpenCode Agent Guard | Deterministic instruction-threat detection |
+| Shared secret-detection core | Server-side AI advisory |
+| Security policies and redaction | Dedicated hackathon repository |
+| Audit and fail-closed handling | Separate deployment configuration |
 
-## What's New in the SLAY HACKS Edition?
+**A note on scope:** the new instruction-threat scanner is used by the playground/server path. It has not been added to the packaged Browser Guard and Agent Guard releases.
 
-- **Interactive Security Playground** — Demonstrates real ALLOW, REDACT and BLOCK decisions using synthetic examples.
-- **Instruction-Threat Detection** — Adds deterministic rules for identifying selected malicious instruction patterns.
-- **AI Advisory** — Introduces optional server-side analysis using Google Gemini and OpenRouter, with local Ollama fallback during development.
-- **Independent Submission** — Maintains a separate GitHub repository and deployment from the original PromptVeil project.
+The original project remains available separately:
 
-## Key Features
+[Original PromptVeil Repository](https://github.com/Techproking06/PromptVeil)
 
-- Local-first, deterministic secret detection.
-- Shared security core across supported integrations.
-- Destination-aware policy decisions.
-- Secret redaction and fail-closed handling.
-- Optional AI-powered advisory.
-- Privacy-conscious audit events.
-- Browser Guard and OpenCode Agent Guard integrations.
+---
 
-## Architecture
+## 🛠️ Built With
 
-PromptVeil consists of three main components:
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=js,ts,react,vite,nodejs" alt="JavaScript, TypeScript, React, Vite and Node.js" />
+</p>
 
-- **Browser Guard** — Protection for supported browser workflows.
-- **Agent Guard** — Security hooks for supported OpenCode workflows.
-- **Shared Core** — Common detection, policy and enforcement logic.
+- **Frontend:** React, TypeScript and Vite
+- **Runtime:** Node.js
+- **Animation and visuals:** GSAP and Three.js
+- **AI advisory:** Google Gemini and OpenRouter
+- **Local development fallback:** Ollama
 
-The hackathon edition extends this foundation with a web playground and server-side AI advisory.
+---
 
-## Technology Stack
+## 💻 Run Locally
 
-JavaScript · TypeScript · React · Vite · Node.js · Google Gemini · OpenRouter · Ollama
+### Requirements
 
-## Getting Started
+- Node.js
+- npm
 
-**Requirements:** Node.js and npm.
+### Installation
 
 ```bash
 git clone https://github.com/Techproking06/PromptVeil-SlayHacks-2026.git
+
 cd PromptVeil-SlayHacks-2026
+
 npm install
+
 npm run dev
 ```
 
-Open the local URL provided by Vite.
+Open the local URL shown in your terminal.
 
-The deterministic playground works without AI credentials. AI advisory requires optional server-side provider configuration. See `.env.example` for available settings.
+### Optional AI Configuration
 
-## Verification
+The deterministic playground does not require an AI API key.
 
-Run the primary checks:
+To enable AI advisory, configure the supported server-side provider settings using `.env.example`.
+
+Never commit real API keys or credentials.
+
+---
+
+## 🧪 Testing
+
+Run the project's available checks:
 
 ```bash
 npm test
 npm run lint
 npm run build
 npm run qa:playground
+npm run qa
+npm run qa:install
 ```
 
-Additional functional, installation and integration tests are available in the `qa/`, `tests/` and product directories.
+These cover deterministic behaviour, AI analysis, playground checks, functional checks and installation checks.
 
-## Scope & Limitations
+---
 
-PromptVeil is a focused security layer, not a complete security platform.
+## ⚠️ Limitations & Honest Scope
 
-- Detection depends on supported patterns and inspection paths.
-- Obfuscated, split or transformed secrets may evade detection.
-- Protection is limited to supported browser and agent integrations.
-- It does not provide operating-system-level sandboxing or network egress control.
-- Instruction-threat detection uses deterministic rules and is not universal prompt-injection protection.
-- AI advisory is optional, fallible and never authoritative.
+Security tools should be clear about what they cannot guarantee.
 
-## Project Information
+- PromptVeil supports specific browser and OpenCode workflows, not every AI application.
+- Pattern-based detection can miss unfamiliar, encoded, split or obfuscated secrets.
+- Instruction-threat detection covers selected patterns; it is not universal prompt-injection protection.
+- AI advisory may produce incorrect assessments.
+- PromptVeil does not provide operating-system sandboxing or network-level egress control.
+- A successful security check does not guarantee that all sensitive information has been detected.
+
+PromptVeil is intended as an additional layer of protection, not a replacement for secure development practices.
+
+---
+
+## 🎯 Project Details
 
 | | |
 |---|---|
-| **Project** | PromptVeil |
-| **Event** | SLAY HACKS 2026 |
-| **Category** | AI Security / Developer Security |
-| **Submission** | Independent hackathon edition |
-| **Original Foundation** | PromptVeil v6 |
+| Project | PromptVeil |
+| Event | SLAY HACKS 2026 |
+| Focus | AI Security & Developer Security |
+| Submission | Independent hackathon edition |
+| Developer | Techproking06 |
 
-## Connect
+---
 
-- **GitHub:** [PromptVeil — SLAY HACKS 2026](https://github.com/Techproking06/PromptVeil-SlayHacks-2026)
-- **Developer:** [Techproking06](https://github.com/Techproking06)
+## 🔗 Links
+
+- **Hackathon Repository:** [PromptVeil — SLAY HACKS 2026](https://github.com/Techproking06/PromptVeil-SlayHacks-2026)
+- **Original Project:** [PromptVeil](https://github.com/Techproking06/PromptVeil)
+- **Developer:** [GitHub Profile](https://github.com/Techproking06)
 - **LinkedIn:** [Aditya Singh Tomar](https://www.linkedin.com/in/aditya-singh-tomar06)
 
 ---
 
 <p align="center">
-  <strong>PromptVeil</strong><br/>
-  <em>Protect what should never leave your development environment.</em>
-  <br/><br/>
-  Built for safer AI-assisted development.
+  <h3>🛡️ PromptVeil</h3>
+  <strong>Let AI Read Your Code, Not Your Credentials.</strong>
+  <br />
+  <sub>Built for safer AI-assisted development.</sub>
 </p>
